@@ -1,0 +1,100 @@
+/* VentriQ docs - small additions on top of Material for MkDocs. */
+
+/* Home page hero */
+.vq-hero {
+  padding: 1.2rem 0 0.4rem;
+}
+.vq-hero p.vq-tagline {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+  max-width: 46rem;
+}
+
+/* Phase "at a glance" strip */
+.vq-glance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.6rem;
+  margin: 1rem 0 1.4rem;
+}
+.vq-glance > div {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+  padding: 0.55rem 0.7rem;
+}
+.vq-glance strong {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--md-default-fg-color--light);
+}
+.vq-glance span {
+  font-size: 0.8rem;
+}
+
+/* ECG paper calculator widget */
+.vq-calc {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  padding: 1rem 1.1rem;
+  margin: 1rem 0 1.5rem;
+}
+.vq-calc-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.9rem;
+  align-items: end;
+}
+.vq-calc label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--md-default-fg-color--light);
+}
+.vq-calc input[type="number"],
+.vq-calc select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.3rem;
+}
+.vq-calc output {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-accent-fg-color);
+}
+.vq-calc canvas {
+  width: 100%;
+  height: 150px;
+  margin-top: 0.9rem;
+  border-radius: 0.3rem;
+}
+.vq-calc .vq-note {
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+  margin: 0.5rem 0 0;
+}
+
+/* Make mermaid diagrams breathe and look clickable */
+.mermaid {
+  margin: 1rem 0 1.5rem;
+}
+.mermaid .clickable {
+  cursor: pointer;
+}
+
+/* Wide figures */
+figure img {
+  border-radius: 0.3rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}

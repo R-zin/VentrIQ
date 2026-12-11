@@ -41,3 +41,6 @@ models/
 .claude/
 skills-lock.json
 
+
+# MkDocs build output
+site/

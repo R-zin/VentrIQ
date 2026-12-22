@@ -1,0 +1,163 @@
+site_name: VentriQ Documentation
+site_description: >-
+  Screen for structural heart disease from a photo of a 12-lead ECG - from EchoNext
+  waveforms to a MobileNetV3 model, explained step by step.
+repo_url: https://github.com/R-zin/VentrIQ
+repo_name: R-zin/VentrIQ
+edit_uri: edit/main/docs/
+copyright: VentriQ is a research project - not a medical device.
+
+docs_dir: docs
+exclude_docs: |
+  hooks/
+  includes/
+
+hooks:
+  - docs/hooks/ventriq_docs.py
+
+theme:
+  name: material
+  icon:
+    logo: material/heart-pulse
+    repo: fontawesome/brands/github
+  favicon: assets/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: red
+      accent: pink
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: red
+      accent: pink
+      toggle:
+        icon: material/weather-night
+        name: Switch to system preference
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+    - content.action.edit
+
+extra_css:
+  - assets/stylesheets/extra.css
+extra_javascript:
+  - assets/javascripts/ecg-paper-calculator.js
+  - assets/javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.snippets:
+      base_path: [".", "docs/includes"]
+      check_paths: true
+      auto_append:
+        - abbreviations.md
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: ["."]
+          options:
+            docstring_style: google
+            show_source: true
+            show_root_heading: true
+            show_root_full_path: false
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            members_order: source
+            merge_init_into_class: true
+            separate_signature: true
+            show_signature_annotations: true
+            signature_crossrefs: true
+            filters: ["!^_"]
+            heading_level: 2
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Concepts:
+      - ECG & heart-disease primer: concepts/ecg-primer.md
+      - How the model learns from images: concepts/how-it-works.md
+  - Pipeline:
+      - pipeline/index.md
+      - 1. Explore the dataset: pipeline/phase-1-exploration.md
+      - 2. Check signal quality: pipeline/phase-2-preprocessing.md
+      - 3. Build a reproducible manifest: pipeline/phase-3-manifest.md
+      - 4. Draw ECG paper: pipeline/phase-4-rendering.md
+      - 5. Simulate & fix phone photos: pipeline/phase-5-vision.md
+      - 6. Images & MobileNetV3: pipeline/phase-6-shd-classifier.md
+  - Guides:
+      - Train an SHD model: guides/train-shd-model.md
+      - Predict from an ECG photo: guides/predict-from-photo.md
+      - Troubleshooting & FAQ: guides/troubleshooting.md
+  - Reference:
+      - Command-line tools: reference/cli.md
+      - Configuration files: reference/configuration.md
+      - Python API:
+          - reference/api/index.md
+          - src.data: reference/api/data.md
+          - src.preprocessing: reference/api/preprocessing.md
+          - src.rendering: reference/api/rendering.md
+          - src.vision: reference/api/vision.md
+          - src.utils: reference/api/utils.md
+      - Glossary: reference/glossary.md
+  - Development:
+      - Contributing & quality gates: development/contributing.md
+      - Engineering phase plans: PHASE_PLANS.md
